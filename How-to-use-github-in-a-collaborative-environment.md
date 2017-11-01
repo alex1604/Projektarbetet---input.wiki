@@ -36,3 +36,4 @@ It is not necessary to add and commit changes everytime there are new changes, s
 
       * git checkout yourbranch
       * git merge master (this will merge the new updated code you just downloaded into your local master with your personal branch, to make sure that you can keep working on the right environment with the last updates).
+      * git push (we want to update our personal branch on the remote too to keep it up to date with the personal branch on the computer).
