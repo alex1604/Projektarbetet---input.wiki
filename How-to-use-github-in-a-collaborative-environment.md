@@ -2,38 +2,31 @@ Welcome to the Projektarbetet---input wiki!
 
 Here are the commands that we will be using for our project together with some tips for daily use.
 
-It is not necessary to add and commit changes everytime there are new changes, since this will just create other branches to fall behind. However, if you are done for the day or you have finished a page, of course feel free to add and commit, just not every 5 minutes Everytime we want to add, commit, push sth, here is the whole process. For the sake of our project and our mental health, please let's all stick to this so that it's easier for everyone :
+Here are some basic principles:
+
+1. It is extremely important to only work on our own branch named after our names. If you stay on master and keep working on files and you've been previously working on the same file but on yourbranch (andreas, anton, joakim, alejandro) there will be a merging conflict like the ones we have been getting today.
+
+2. All the branches on our computers are just copies of the ones on the repository with the same names. Therefore, if we push from the alejandro branch, this will only update the branch on the repository which has the same name.
+
+3. When you add files and commit, make sure you only add the files you have been workin on by using "git add ." or git add "filename" and BY ANY MEANS NECESSARY, AVOID MODIFYING A FILE THAT SOMEONE ELSE IS WORKING ON UNTIL THAT PERSON IS DONE AND YOU HAVE COLLECTED THE MODIFIED FILE.
+
+###### WHEN YOU HAVE NEW CHANGES TO COMMIT, DO AS FOLLOWS:  ########
 
       * git checkout yourbranch (alejandro, anton, joakim, andreas...) to make sure you're on that branch
-      * git add . (don't forget the dot, this will add/track any file that you have modified)
-      * git commit -m "..." to create a log of the changes
+      * git add . (don't use git add -A since this replaces all the files and can overwrite your files or create conflicts)
+      * git commit -m "..." to create a log for the changes
       * git push (to push the commit in this branch to the remote branch with the same name)
 
-##### AFTER THIS, WE DO THE FOLLOWING #####
+##### AFTER THIS, WE GO TO THE GITHUB WEBSITE #####
+
+      * We should now see the green button that says "Create pull request". Click on it to request your changes to be merged into the base master branch.
+
+#### AFTER THE ADMINISTRATOR HAS APPROVED YOUR PULL REQUEST, AND EVERYTIME THE ADMINISTRATOR APPROVES PULL REQUESTS FROM OTHER COLLABORATORS, OR SIMPLY IF YOU JUST WANT TO GET THE LATEST VERSION OF THE BASE BRANCH, DO THIS:  ######
 
       * git checkout master
-      * git merge yourbranch (this will merge the changes in you personal branch with the content in your master)
-      * git push origin (to send the new changes to the repository master which will create a pull and merge request that                     the administrator needs to accept to check there are no conflicts).
-
-
-##### NEXT STEP #####
-
-      * git checkout master (if you weren't already on your master)
-      * git fetch origin (goes out to the repository and gets the updated version of the code including new files other colleagues have updated).
-      * git pull (not always necessary but we need to use it to make sure the changes are downloaded into our local master)
-
-      * git checkout yourbranch
-      * git merge master (this will merge the new updated code you just downloaded into your local master with your personal branch, to make sure that you can keep working on the right environment with the last updates).
-      * git push (we want to update our personal branch on the remote too to keep it up to date with the personal branch on the computer).
-
-
-
-#### If you just want to update your local code with the new updates on the remote repository, use this:
+      * git pull
       
-      * git checkout master (if you weren't already on your master)
-      * git fetch origin (goes out to the repository and gets the updated version of the code including new files other colleagues have updated).
-      * git pull (not always necessary but we need to use it to make sure the changes are downloaded into our local master)
+##### AFTER THAT, YOU MIGHT ALSO WANT TO UPDATE YOUR OWN SUB-BRANCH (alejandro, andreas, joakim, anton) TO MAKE SURE THAT YOUR WORKING ENVIRONMENT IS UP TO DATE #####
 
       * git checkout yourbranch
-      * git merge master (this will merge the new updated code you just downloaded into your local master with your personal branch, to make sure that you can keep working on the right environment with the last updates).
-      * git push (we want to update our personal branch on the remote too to keep it up to date with the personal branch on the computer).
+      * git merge master
